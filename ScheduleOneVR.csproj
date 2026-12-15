@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.9.5</Version>
+    <TargetFramework>net6.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>10.0</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GameDir Condition="'$(GameDir)'==''">$(SCHEDULE_I_DIR)</GameDir>
+    <Core>$(GameDir)/BepInEx/core</Core>
+    <Interop>$(GameDir)/BepInEx/interop</Interop>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Core)/BepInEx.Core.dll;$(Core)/BepInEx.Unity.IL2CPP.dll;$(Core)/Il2CppInterop.Runtime.dll;$(Core)/0Harmony.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(Core)/BepInEx.Unity.Common.dll" Condition="Exists('$(Core)/BepInEx.Unity.Common.dll')" Private="false" />
+    <Reference Include="$(Interop)/*.dll" Exclude="$(Interop)/System*.dll;$(Interop)/mscorlib.dll;$(Interop)/netstandard.dll;$(Interop)/Microsoft.*.dll">
+      <Private>false</Private>
+    </Reference>
+    <Required Include="$(Interop)/UnityEngine.UIModule.dll;$(Interop)/com.rlabrecque.steamworks.net.dll;$(Interop)/UnityEngine.PhysicsModule.dll;$(Interop)/RootMotion.dll;$(Interop)/UnityEngine.VRModule.dll;$(Interop)/UnityEngine.SubsystemsModule.dll;$(Interop)/FishNet.Runtime.dll;$(Interop)/ScheduleOne.Core.dll;$(Core)/BepInEx.Core.dll;$(Core)/BepInEx.Unity.IL2CPP.dll;$(Core)/Il2CppInterop.Runtime.dll;$(Core)/0Harmony.dll;$(Interop)/Assembly-CSharp.dll;$(Interop)/Il2Cppmscorlib.dll;$(Interop)/UnityEngine.CoreModule.dll;$(Interop)/UnityEngine.UI.dll;$(Interop)/UnityEngine.XRModule.dll" />
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('%(Required.Identity)')" Text="Missing %(Required.Identity). Check GameDir and first-run interop generation." />
+  </Target>
+</Project>
